@@ -1,48 +1,149 @@
+import Reveal from './Reveal';
+import SectionHeading from './SectionHeading';
+
+const highlights = [
+  'Backend APIs with .NET 8, EF Core, and JWT auth',
+  'Frontend interfaces with React, Next.js, and TypeScript',
+  'Deployment through Azure and GitHub Actions',
+];
+
+const education = [
+  {
+    school: 'The Hong Kong Polytechnic University',
+    detail: 'MSc in Information Technology',
+    period: '2026 to 2029 (in progress)',
+  },
+  {
+    school: 'The Hong Kong University of Science and Technology',
+    detail: 'BSc in Physics · Second Class Honours, Division I',
+    period: 'Graduated',
+  },
+];
+
 export default function About() {
   return (
-    <section id="about" className="py-20 px-6 bg-slate-100">
-      <div className="max-w-4xl mx-auto">
-        <h2 className="text-4xl font-bold mb-12 text-center text-slate-800">
-          About Me
-        </h2>
-        <div className="grid md:grid-cols-2 gap-12">
-          <div>
-            <h3 className="text-2xl font-semibold mb-4 text-slate-700">
-              Background
-            </h3>
-            <p className="text-slate-600 leading-relaxed mb-4">
-              I'm a Full-Stack Developer with a BSc in Physics from HKUST,
-              currently pursuing an MSc in Information Technology at PolyU.
-            </p>
-            <p className="text-slate-600 leading-relaxed">
-              I focus on backend development (.NET Core) and frontend
-              development (React / Next.js), and I'm familiar with cloud
-              deployment (Azure, GitHub Pages).
-            </p>
-          </div>
-          <div>
-            <h3 className="text-2xl font-semibold mb-4 text-slate-700">
-              Education
-            </h3>
-            <div className="space-y-4">
-              <div>
-                <p className="font-semibold text-slate-800">
-                  HKUST BSc Physics
-                </p>
-                <p className="text-slate-600 text-sm">
-                  Second Class Honours Division I
-                </p>
+    <section
+      id="about"
+      className="relative overflow-hidden bg-white py-24 px-6"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-40 top-0 h-96 w-96 rounded-full bg-blue-100/70 blur-3xl"
+      />
+
+      <div className="relative mx-auto max-w-6xl">
+        <Reveal>
+          <SectionHeading
+            eyebrow="About me"
+            title="From physics to full-stack"
+            description="I like understanding how things work, then building them well, whether that is a database schema, a UI, or a game mechanic."
+          />
+        </Reveal>
+
+        <div className="mt-16 grid gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
+          <Reveal delay={80}>
+            <div className="space-y-5 text-slate-600">
+              <p className="leading-relaxed">
+                I&apos;m a developer with a BSc in Physics from HKUST and I&apos;m
+                currently pursuing an MSc in Information Technology at PolyU. My
+                path into software started with curiosity about simulation and
+                tooling, and grew into a focus on building practical products.
+              </p>
+              <p className="leading-relaxed">
+                I work across the stack: designing REST APIs and data models on
+                the backend, and building responsive, accessible interfaces on
+                the frontend. I care about code that is easy to read, features
+                that are easy to use, and shipping things that actually work.
+              </p>
+
+              <ul className="space-y-3 pt-2">
+                {highlights.map((item) => (
+                  <li key={item} className="flex items-start gap-3">
+                    <span className="mt-1 flex h-5 w-5 flex-none items-center justify-center rounded-full bg-blue-100 text-blue-600">
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="h-3 w-3"
+                        aria-hidden="true"
+                      >
+                        <path d="M20 6L9 17l-5-5" />
+                      </svg>
+                    </span>
+                    <span className="text-sm leading-relaxed text-slate-700">
+                      {item}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="flex flex-wrap gap-2 pt-4">
+                {['Hong Kong', 'Open to remote', 'English · Cantonese · Mandarin'].map(
+                  (tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-600"
+                    >
+                      {tag}
+                    </span>
+                  )
+                )}
               </div>
-              <div>
-                <p className="font-semibold text-slate-800">
-                  PolyU MScIT
+            </div>
+          </Reveal>
+
+          <Reveal delay={160}>
+            <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-6 shadow-sm sm:p-8">
+              <div className="flex items-center gap-3">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-linear-to-br from-blue-600 to-cyan-500 text-white shadow-lg shadow-blue-500/25">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="h-5 w-5"
+                    aria-hidden="true"
+                  >
+                    <path d="M22 10L12 5 2 10l10 5 10-5z" />
+                    <path d="M6 12v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5" />
+                  </svg>
+                </span>
+                <h3 className="text-lg font-semibold text-slate-900">
+                  Education
+                </h3>
+              </div>
+
+              <ol className="relative mt-7 space-y-7 border-l border-slate-200 pl-6">
+                {education.map((item) => (
+                  <li key={item.school} className="relative">
+                    <span className="absolute -left-[1.9rem] top-1.5 h-3 w-3 rounded-full border-2 border-white bg-blue-500 ring-4 ring-blue-100" />
+                    <p className="text-sm font-semibold text-slate-900">
+                      {item.school}
+                    </p>
+                    <p className="mt-1 text-sm text-slate-600">{item.detail}</p>
+                    <p className="mt-1 text-xs font-medium uppercase tracking-wide text-slate-400">
+                      {item.period}
+                    </p>
+                  </li>
+                ))}
+              </ol>
+
+              <div className="mt-8 rounded-xl border border-blue-100 bg-white p-4">
+                <p className="text-xs font-semibold uppercase tracking-wide text-blue-600">
+                  Currently
                 </p>
-                <p className="text-slate-600 text-sm">
-                  In progress (2026-2029)
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                  Deepening my foundations in software engineering while
+                  building side projects end to end.
                 </p>
               </div>
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>
