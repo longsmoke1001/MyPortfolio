@@ -44,16 +44,10 @@ export default function About() {
           <Reveal delay={80}>
             <div className="space-y-5 text-slate-600">
               <p className="leading-relaxed">
-                I&apos;m a developer with a BSc in Physics from HKUST and I&apos;m
-                currently pursuing an MSc in Information Technology at PolyU. My
-                path into software started with curiosity about simulation and
-                tooling, and grew into a focus on building practical products.
+                I studied physics because I wanted to understand how things work. I ended up building software for the same reason — a database schema, an API, a UI, or a game mechanic, the appeal is the same: figure out the structure, then make it work.
               </p>
               <p className="leading-relaxed">
-                I work across the stack: designing REST APIs and data models on
-                the backend, and building responsive, accessible interfaces on
-                the frontend. I care about code that is easy to read, features
-                that are easy to use, and shipping things that actually work.
+                I'm currently pursuing an MSc in IT at PolyU while building projects end to end. I work across the stack — designing REST APIs and data models on the backend, building interfaces on the frontend — but I care most about the part that's hardest to see: the decisions behind the code. Why this pagination strategy, why this entry point, why this trade-off. That's what I want to get better at, and what I want to talk about.
               </p>
 
               <ul className="space-y-3 pt-2">

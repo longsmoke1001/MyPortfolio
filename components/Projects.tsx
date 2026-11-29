@@ -6,7 +6,11 @@ const projects = [
   {
     title: 'Personal Notes App',
     description:
-      'A full-stack notes application with a .NET Core API and two front ends. Includes JWT authentication, CRUD operations, pagination, and filtering.',
+      'A full-stack notes app built to learn .NET 8 and Next.js end to end. I read and understood the majority of the codebase rather than treating AI-generated output as a black box, and used browser DevTools to debug API integration issues between the frontend and backend.',
+    highlights: [
+      'Learned the full stack by building it myself — ASP.NET Core controllers, EF Core models, JWT auth, React components, and Tailwind styling — and reading through the code to understand how each layer connects.',
+      'Used the Network tab and console logs in DevTools to trace request/response flow and diagnose frontend-backend integration problems.',
+    ],
     tech: [
       'React',
       'Next.js',
@@ -36,7 +40,11 @@ const projects = [
   {
     title: 'Little Knight',
     description:
-      'A 2D platformer built with Unity. Players control a little knight, jumping and attacking through levels, with a state-machine driven enemy AI and object pooling.',
+      'A 2D roguelike game built with Unity. Players control a little knight, moving and attacking through levels, with a state-machine driven enemy AI and object pooling.',
+    highlights: [
+      'Used object pooling for enemy spawning to avoid GC spikes during combat.',
+      'Implemented enemy AI as a state machine to keep behaviour changes localised and testable.',
+    ],
     tech: ['Unity', 'C#', 'State Machine', 'Object Pooling'],
     image: '/images/little-knight.jpg',
     imageAlt: 'Cover art for the Little Knight game',
@@ -51,6 +59,23 @@ const projects = [
       },
     ],
   },
+  // {
+  //   title: 'AI-Powered Reminder App',
+  //   description:
+  //     'A natural-language reminder system built with FastAPI and SQLAlchemy, using an LLM API to parse user input into structured reminder data. A background scheduler checks due reminders and sends them via Discord webhook, with support for recurring reminders.',
+  //   highlights: [
+  //     'Chose a polling-based scheduler over per-reminder timers to keep the system stateless; documented the trade-off between delivery latency and operational simplicity.',
+  //   ],
+  //   tech: ['Python', 'FastAPI', 'SQLAlchemy', 'Discord.py', 'APScheduler', 'LLM API'],
+  //   image: '/images/smart-reminder.png',
+  //   imageAlt: 'Screenshot of the AI-Powered Reminder App Discord interface',
+  //   links: [
+  //     {
+  //       label: 'GitHub',
+  //       url: 'https://github.com/longsmoke1001/smart-reminder',
+  //     },
+  //   ],
+  // },
 ];
 
 export default function Projects() {
@@ -61,7 +86,6 @@ export default function Projects() {
           <SectionHeading
             eyebrow="Selected work"
             title="Things I've built"
-            description="Two projects I've taken from an empty repository to something you can actually open and use."
           />
         </Reveal>
 
@@ -98,9 +122,38 @@ export default function Projects() {
                   <h3 className="text-xl font-semibold text-slate-900">
                     {project.title}
                   </h3>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">
-                    {project.description}
-                  </p>
+                  <div className="flex-1">
+                    <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                      {project.description}
+                    </p>
+
+                    <ul className="mt-4 space-y-2.5">
+                      {project.highlights.map((highlight) => (
+                        <li
+                          key={highlight}
+                          className="flex items-start gap-2.5"
+                        >
+                          <span className="mt-0.5 flex h-4 w-4 flex-none items-center justify-center rounded-full bg-blue-100 text-blue-600">
+                            <svg
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="3"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              className="h-2.5 w-2.5"
+                              aria-hidden="true"
+                            >
+                              <path d="M20 6L9 17l-5-5" />
+                            </svg>
+                          </span>
+                          <span className="text-sm leading-relaxed text-slate-600">
+                            {highlight}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
 
                   <div className="mt-5 flex flex-wrap gap-2">
                     {project.tech.map((tech) => (

@@ -84,8 +84,7 @@ export default function Skills() {
         <Reveal>
           <SectionHeading
             eyebrow="Tech stack"
-            title="Tools I reach for"
-            description="A practical stack I use to take an idea from a blank folder to something people can open in a browser."
+            title="Tools I use to build things"
           />
         </Reveal>
 
