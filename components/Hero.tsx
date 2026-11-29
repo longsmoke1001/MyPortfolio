@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import avatar from '@/public/images/avatar.jpg';
 
 const stats = [
   { value: 'MScIT', label: 'PolyU · in progress' },
@@ -126,7 +127,7 @@ export default function Hero() {
             />
             <div className="relative rounded-full bg-linear-to-tr from-blue-500 via-cyan-400 to-indigo-500 p-1.5 shadow-2xl shadow-blue-900/40">
               <Image
-                src="/images/avatar.jpg"
+                src={avatar}
                 alt="Portrait of Huang Long Yin, Leo"
                 width={420}
                 height={420}

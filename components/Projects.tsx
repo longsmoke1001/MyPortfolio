@@ -1,4 +1,6 @@
 import Image from 'next/image';
+import notesAppImage from '@/public/images/notes-app.png';
+import littleKnightImage from '@/public/images/little-knight.jpg';
 import Reveal from './Reveal';
 import SectionHeading from './SectionHeading';
 
@@ -20,7 +22,7 @@ const projects = [
       'JWT',
       'Tailwind CSS',
     ],
-    image: '/images/notes-app.png',
+    image: notesAppImage,
     imageAlt: 'Screenshot of the Personal Notes App interface',
     links: [
       {
@@ -46,7 +48,7 @@ const projects = [
       'Implemented enemy AI as a state machine to keep behaviour changes localised and testable.',
     ],
     tech: ['Unity', 'C#', 'State Machine', 'Object Pooling'],
-    image: '/images/little-knight.jpg',
+    image: littleKnightImage,
     imageAlt: 'Cover art for the Little Knight game',
     links: [
       {
