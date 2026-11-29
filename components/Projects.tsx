@@ -59,6 +59,10 @@ const projects = [
         label: 'Play on itch.io',
         url: 'https://longsmoke1001.itch.io/little-knight',
       },
+            {
+        label: 'Demo',
+        url: 'https://www.youtube.com/watch?v=VL8Eis9kCTU',
+      },
     ],
   },
   // {
@@ -199,7 +203,7 @@ export default function Projects() {
           ))}
         </div>
 
-        <Reveal delay={160}>
+        {/* <Reveal delay={160}>
           <a
             href="https://github.com/longsmoke1001"
             target="_blank"
@@ -239,7 +243,7 @@ export default function Projects() {
               <path d="M5 12h14M13 6l6 6-6 6" />
             </svg>
           </a>
-        </Reveal>
+        </Reveal> */}
       </div>
     </section>
   );
