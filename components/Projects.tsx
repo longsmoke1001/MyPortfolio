@@ -60,7 +60,7 @@ const projects = [
         url: 'https://longsmoke1001.itch.io/little-knight',
       },
             {
-        label: 'Demo',
+        label: 'Demo video',
         url: 'https://www.youtube.com/watch?v=VL8Eis9kCTU',
       },
     ],
